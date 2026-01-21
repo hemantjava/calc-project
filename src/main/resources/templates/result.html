@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Result - Calculator</title>
+    <link rel="stylesheet" th:href="@{/styles.css}" />
+</head>
+<body>
+<div class="container">
+    <h1>Result</h1>
+
+    <p th:text="'A: ' + ${a}"></p>
+    <p th:text="'B: ' + ${b}"></p>
+    <p th:text="'Operation: ' + ${operation}"></p>
+    <p class="result" th:text="'Result: ' + ${result}"></p>
+
+    <a th:href="@{/}">Back</a>
+</div>
+</body>
+</html>
+

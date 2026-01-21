@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Calculator</title>
+    <link rel="stylesheet" th:href="@{/styles.css}" />
+</head>
+<body>
+<div class="container">
+    <h1>Simple Calculator</h1>
+
+    <div th:if="${error}" class="error" th:text="${error}"></div>
+
+    <div class="split">
+        <div class="form-panel">
+            <form action="#" th:action="@{/calculate}" method="post">
+                <div class="row">
+                    <label for="a">A:</label>
+                    <input type="number" step="any" id="a" name="a" required th:value="${a}" />
+                </div>
+                <div class="row">
+                    <label for="b">B:</label>
+                    <input type="number" step="any" id="b" name="b" required th:value="${b}" />
+                </div>
+                <div class="row">
+                    <label>Operation:</label>
+                    <div class="operations">
+                        <button type="submit" name="operation" value="add" class="op-btn" aria-label="Add" title="Add">
+                            <svg class="op-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                                <title>Add</title>
+                                <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14M5 12h14"/>
+                            </svg>
+                        </button>
+                        <button type="submit" name="operation" value="subtract" class="op-btn" aria-label="Subtract" title="Subtract">
+                            <svg class="op-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                                <title>Subtract</title>
+                                <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M5 12h14"/>
+                            </svg>
+                        </button>
+                        <button type="submit" name="operation" value="multiply" class="op-btn" aria-label="Multiply" title="Multiply">
+                            <svg class="op-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                                <title>Multiply</title>
+                                <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M6 18L18 6"/>
+                            </svg>
+                        </button>
+                        <button type="submit" name="operation" value="modulo" class="op-btn" aria-label="Modulo" title="Modulo">
+                            <svg class="op-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                                <title>Modulo</title>
+                                <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 18L18 6"/>
+                            </svg>
+                        </button>
+                        <button type="submit" name="operation" value="divide" class="op-btn" aria-label="Divide" title="Divide">
+                            <svg class="op-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                                <title>Divide</title>
+                                <circle cx="12" cy="6" r="1.25" fill="currentColor"/>
+                                <circle cx="12" cy="18" r="1.25" fill="currentColor"/>
+                                <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M5 12h14"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <div class="result-panel" th:if="${showResult}">
+            <h2>Result</h2>
+            <p th:text="'A: ' + ${a}"></p>
+            <p th:text="'B: ' + ${b}"></p>
+            <p th:text="'Operation: ' + ${operation}"></p>
+            <p class="result" th:text="'Result: ' + ${result}"></p>
+            <div style="margin-top:12px;">
+                <a th:href="@{/}" class="clear-btn">
+                    <div style="margin-top:12px;">
+                        <button type="reset" class="clear-btn">Clear</button>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
